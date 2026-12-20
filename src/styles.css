@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+
+/* Linkly — "label maker": cool grey paper, raspberry accent, tight rounded labels and a monospaced short link. */
+@theme {
+  --font-sans: 'Sora Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font-frame: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-ok: var(--ok);
+  --color-bad: var(--bad);
+  --color-frame: #f5f4f0;
+  --color-frame-ink: #101828;
+}
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #eff1f6;
+  --surface: #ffffff;
+  --raised: #f6f7fb;
+  --ink: #1b1530;
+  --muted: #5c5873;
+  --line: #d9dbe7;
+  --accent: #c2185b;
+  --accent-ink: #ffffff;
+  --ok: #17794f;
+  --bad: #c0261d;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #130f1c;
+  --surface: #1c1728;
+  --raised: #251f35;
+  --ink: #f1ecfb;
+  --muted: #aaa3c2;
+  --line: #3a3252;
+  --accent: #ff7aa8;
+  --accent-ink: #2b0716;
+  --ok: #55d596;
+  --bad: #ff8a80;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #130f1c;
+    --surface: #1c1728;
+    --raised: #251f35;
+    --ink: #f1ecfb;
+    --muted: #aaa3c2;
+    --line: #3a3252;
+    --accent: #ff7aa8;
+    --accent-ink: #2b0716;
+    --ok: #55d596;
+    --bad: #ff8a80;
+  }
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+body {
+  min-height: 100dvh;
+  margin: 0;
+}
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
